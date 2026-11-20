@@ -81,7 +81,7 @@ export function ProductForm({
             id="price_range"
             name="price_range"
             defaultValue={d?.price_range}
-            placeholder="เช่น เริ่มต้น 1,200 บ./ตร.ม."
+            placeholder="เช่น เริ่มต้น 650 บ./ตร.หลา"
           />
         </FieldShell>
         <FieldShell label="ลำดับการแสดง" htmlFor="sort_order" hint="ตัวเลขน้อยขึ้นก่อน">

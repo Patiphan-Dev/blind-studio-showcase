@@ -1,7 +1,9 @@
 import Link from "next/link";
 
 import { BlindGraphic } from "@/components/site/blind-graphic";
+import { MediaFrame } from "@/components/site/media-frame";
 import { Badge } from "@/components/ui/badge";
+import { projectImage } from "@/lib/media";
 import { formatThaiMonthYear } from "@/lib/utils";
 import type { Project } from "@/types/domain";
 
@@ -16,10 +18,18 @@ export function ProjectCard({ project }: ProjectCardProps) {
       className="group flex flex-col border border-[var(--color-line)] transition-colors hover:border-[var(--color-ink)]"
     >
       <div className="aspect-16/10 overflow-hidden border-b border-[var(--color-line)]">
-        <BlindGraphic
-          seed={project.slug}
-          frame={1}
+        <MediaFrame
+          src={projectImage(project)}
+          alt={project.title}
+          sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           className="transition-transform duration-500 group-hover:scale-[1.03]"
+          fallback={
+            <BlindGraphic
+              seed={project.slug}
+              frame={1}
+              className="transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          }
         />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">

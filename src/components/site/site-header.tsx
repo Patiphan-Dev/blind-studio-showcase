@@ -16,10 +16,11 @@ interface SiteHeaderProps {
 
 export function SiteHeader({ brandShort, tagline }: SiteHeaderProps) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  // The menu remembers the page it was opened on, so navigating closes it
+  // without a setState-in-effect round trip.
+  const [openedOn, setOpenedOn] = useState<string | null>(null);
+  const open = openedOn === pathname;
   const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 8);
@@ -79,7 +80,7 @@ export function SiteHeader({ brandShort, tagline }: SiteHeaderProps) {
           type="button"
           aria-label="เมนู"
           aria-expanded={open}
-          onClick={() => setOpen((v) => !v)}
+          onClick={() => setOpenedOn(open ? null : pathname)}
           className="flex h-10 w-10 items-center justify-center border border-[var(--color-line-strong)] text-[var(--color-ink)] transition-colors hover:border-[var(--color-ink)] md:hidden"
         >
           {open ? <CloseIcon /> : <MenuIcon />}

@@ -29,8 +29,8 @@ export const SETTING_FIELDS: AdminSettingField[] = [
   { key: "email", label: "อีเมล" },
   { key: "address", label: "ที่อยู่", multiline: true },
   { key: "line_id", label: "LINE ID" },
-  { key: "facebook_url", label: "ลิงก์ Facebook" },
-  { key: "instagram_url", label: "ลิงก์ Instagram" },
+  { key: "facebook_url", label: "ลิงก์ Facebook", helper: "เว้นว่างเพื่อซ่อนไอคอน" },
+  { key: "instagram_url", label: "ลิงก์ Instagram", helper: "เว้นว่างเพื่อซ่อนไอคอน" },
   { key: "business_hours", label: "เวลาทำการ" },
   { key: "service_area", label: "พื้นที่ให้บริการ", multiline: true },
   {
@@ -38,7 +38,11 @@ export const SETTING_FIELDS: AdminSettingField[] = [
     label: "คำค้นหาแผนที่ (Google Maps)",
     helper: "เช่น ชื่อสถานที่ หรือพิกัด ใช้แสดงแผนที่หน้าติดต่อเรา",
   },
-  { key: "demo_notice", label: "ข้อความแจ้งว่าเป็นเว็บตัวอย่าง", multiline: true },
+  {
+    key: "demo_notice",
+    label: "บรรทัดเล็กท้ายเว็บ",
+    helper: "แสดงใต้บรรทัดลิขสิทธิ์ใน footer",
+  },
 ];
 
 export const REVALIDATE_SECONDS = 300;

@@ -3,11 +3,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { CheckIcon } from "@/components/icons";
-import { BlindGraphic } from "@/components/site/blind-graphic";
 import { ProductCard } from "@/components/site/product-card";
+import { ProductGallery } from "@/components/site/product-gallery";
 import { SectionHeading } from "@/components/site/section-heading";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
+import { PRICE_NOTE } from "@/content/pricing";
 import { getProductBySlug, getProducts } from "@/lib/queries/catalog";
 
 export const dynamic = "force-dynamic";
@@ -52,28 +53,7 @@ export default async function ProductDetailPage({ params }: Params) {
       </nav>
 
       <div className="mt-6 grid gap-10 lg:grid-cols-[1fr_0.9fr]">
-        <div className="grid gap-3">
-          <div className="aspect-4/3 border border-[var(--color-ink)]">
-            <BlindGraphic
-              seed={product.slug}
-              categorySlug={product.category?.slug}
-            />
-          </div>
-          <div className="grid grid-cols-3 gap-3">
-            {[1, 2, 3].map((frame) => (
-              <div
-                key={frame}
-                className="aspect-square border border-[var(--color-line)]"
-              >
-                <BlindGraphic
-                  seed={product.slug}
-                  categorySlug={product.category?.slug}
-                  frame={frame}
-                />
-              </div>
-            ))}
-          </div>
-        </div>
+        <ProductGallery product={product} />
 
         <div className="flex flex-col">
           <div className="flex flex-wrap items-center gap-2">
@@ -110,7 +90,7 @@ export default async function ProductDetailPage({ params }: Params) {
             </ButtonLink>
           </div>
           <p className="mt-4 text-xs text-[var(--color-ink-faint)]">
-            ราคาและสเปกทั้งหมดเป็นข้อมูลตัวอย่างสำหรับสาธิต
+            {PRICE_NOTE}
           </p>
         </div>
       </div>

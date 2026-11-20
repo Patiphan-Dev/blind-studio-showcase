@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { BlindGraphic } from "@/components/site/blind-graphic";
+import { ProjectGallery } from "@/components/site/project-gallery";
 import { Badge } from "@/components/ui/badge";
 import { ButtonLink } from "@/components/ui/button";
 import { getProjectBySlug } from "@/lib/queries/projects";
@@ -56,16 +56,7 @@ export default async function ProjectDetailPage({ params }: Params) {
         )}
       </header>
 
-      <div className="mt-8 grid gap-3 sm:grid-cols-2">
-        {[0, 1, 2, 3].map((frame) => (
-          <div
-            key={frame}
-            className="aspect-4/3 border border-[var(--color-line)]"
-          >
-            <BlindGraphic seed={project.slug} frame={frame} />
-          </div>
-        ))}
-      </div>
+      <ProjectGallery project={project} />
 
       <div className="mt-10 flex flex-wrap gap-3">
         <ButtonLink href="/contact">ปรึกษางานลักษณะนี้</ButtonLink>
@@ -73,9 +64,6 @@ export default async function ProjectDetailPage({ params }: Params) {
           ดูสินค้าทั้งหมด
         </ButtonLink>
       </div>
-      <p className="mt-4 text-xs text-[var(--color-ink-faint)]">
-        โครงการ สถานที่ และรูปภาพทั้งหมดเป็นข้อมูลตัวอย่างสำหรับสาธิต
-      </p>
     </div>
   );
 }

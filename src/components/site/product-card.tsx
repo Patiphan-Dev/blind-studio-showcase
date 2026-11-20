@@ -3,7 +3,9 @@ import Link from "next/link";
 import { ArrowRightIcon } from "@/components/icons";
 import { BlindGraphic } from "@/components/site/blind-graphic";
 import { categoryColor } from "@/components/site/category-visuals";
+import { MediaFrame } from "@/components/site/media-frame";
 import { Badge } from "@/components/ui/badge";
+import { productImage } from "@/lib/media";
 import type { ProductWithCategory } from "@/types/domain";
 
 interface ProductCardProps {
@@ -18,10 +20,17 @@ export function ProductCard({ product }: ProductCardProps) {
       style={{ borderTop: `3px solid ${categoryColor(product.category?.slug)}` }}
     >
       <div className="aspect-4/3 overflow-hidden border-b border-[var(--color-line)]">
-        <BlindGraphic
-          seed={product.slug}
-          categorySlug={product.category?.slug}
+        <MediaFrame
+          src={productImage(product)}
+          alt={product.name}
           className="transition-transform duration-500 group-hover:scale-[1.03]"
+          fallback={
+            <BlindGraphic
+              seed={product.slug}
+              categorySlug={product.category?.slug}
+              className="transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          }
         />
       </div>
       <div className="flex flex-1 flex-col gap-2 p-4">

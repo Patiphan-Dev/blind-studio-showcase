@@ -8,7 +8,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "ผลงานติดตั้ง",
-  description: "ตัวอย่างงานติดตั้งม่านม้วนและมู่ลี่ในบ้าน คอนโด และสำนักงาน",
+  description: "งานติดตั้งม่านม้วน ม่านซีบร้า และมู่ลี่ ในคอนโด บ้าน สำนักงาน และร้านค้า",
 };
 
 export default async function PortfolioPage() {
@@ -20,7 +20,7 @@ export default async function PortfolioPage() {
         <p className="eyebrow mb-2">ผลงานติดตั้ง</p>
         <h1 className="text-3xl md:text-4xl">งานติดตั้งจริงที่ผ่านมา</h1>
         <p className="mt-3 max-w-2xl text-[var(--color-ink-soft)]">
-          รวมตัวอย่างงานติดตั้งในห้องและการใช้งานที่ต่างกัน ทุกโครงการและรูปภาพเป็นข้อมูลตัวอย่าง
+          รวมงานติดตั้งในห้องและการใช้งานที่ต่างกัน ตั้งแต่ห้องนอนที่ต้องมืดสนิท ไปจนถึงออฟฟิศที่ต้องลดแสงสะท้อนจอ
         </p>
       </header>
 

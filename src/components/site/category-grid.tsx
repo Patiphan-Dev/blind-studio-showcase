@@ -2,11 +2,13 @@ import Link from "next/link";
 
 import { ArrowUpRightIcon } from "@/components/icons";
 import { BlindGraphic } from "@/components/site/blind-graphic";
+import { MediaFrame } from "@/components/site/media-frame";
 import {
   CategoryGlyph,
   categoryColor,
 } from "@/components/site/category-visuals";
 import { Reveal } from "@/components/site/reveal";
+import { categoryImage } from "@/lib/media";
 import type { Category } from "@/types/domain";
 
 interface CategoryGridProps {
@@ -32,7 +34,13 @@ export function CategoryGrid({ categories }: CategoryGridProps) {
               style={{ borderTop: `3px solid ${color}` }}
             >
               <div className="relative aspect-16/9 overflow-hidden border border-[var(--color-line)]">
-                <BlindGraphic seed={category.slug} categorySlug={category.slug} />
+                <MediaFrame
+                  src={categoryImage(category.slug)}
+                  alt={category.name}
+                  fallback={
+                    <BlindGraphic seed={category.slug} categorySlug={category.slug} />
+                  }
+                />
               </div>
               <div className="flex items-center justify-between">
                 <h3 className="flex items-center gap-2 font-[family-name:var(--font-display)] text-lg">

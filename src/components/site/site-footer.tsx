@@ -2,6 +2,7 @@ import Link from "next/link";
 
 import { BrandMark } from "@/components/site/brand-mark";
 import {
+  ChatIcon,
   ClockIcon,
   FacebookIcon,
   InstagramIcon,
@@ -9,6 +10,7 @@ import {
   PhoneIcon,
 } from "@/components/icons";
 import { NAV_LINKS } from "@/lib/constants";
+import { getSocialLinks, phoneHref } from "@/lib/social";
 import type { SiteSettings } from "@/types/domain";
 
 interface SiteFooterProps {
@@ -16,6 +18,7 @@ interface SiteFooterProps {
 }
 
 export function SiteFooter({ settings: s }: SiteFooterProps) {
+  const socials = getSocialLinks(s);
   return (
     <footer className="mt-24 border-t border-[var(--color-ink)] bg-[var(--color-paper-2)]">
       <div className="wrap grid gap-10 py-14 md:grid-cols-[1.4fr_1fr_1fr]">
@@ -30,7 +33,7 @@ export function SiteFooter({ settings: s }: SiteFooterProps) {
             {s.brand_tagline}
           </p>
           <p className="mt-4 max-w-sm text-xs text-[var(--color-ink-faint)]">
-            {s.demo_notice}
+            {s.address}
           </p>
         </div>
 
@@ -51,7 +54,13 @@ export function SiteFooter({ settings: s }: SiteFooterProps) {
           <p className="eyebrow mb-1">ติดต่อ</p>
           <span className="flex items-center gap-2">
             <PhoneIcon className="shrink-0 text-[var(--color-accent)]" width={16} height={16} />
-            {s.phone}
+            <a href={phoneHref(s.phone)} className="hover:text-[var(--color-ink)]">
+              {s.phone}
+            </a>
+          </span>
+          <span className="flex items-center gap-2">
+            <ChatIcon className="shrink-0 text-[var(--color-accent)]" width={16} height={16} />
+            LINE {s.line_id}
           </span>
           <span className="flex items-center gap-2">
             <MailIcon className="shrink-0 text-[var(--color-accent)]" width={16} height={16} />
@@ -61,34 +70,36 @@ export function SiteFooter({ settings: s }: SiteFooterProps) {
             <ClockIcon className="shrink-0" width={16} height={16} />
             {s.business_hours}
           </span>
-          <span className="mt-1 flex items-center gap-3">
-            <a
-              href={s.facebook_url}
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label="Facebook"
-              className="text-[var(--color-ink-soft)] transition-colors hover:text-[var(--color-accent)]"
-            >
-              <FacebookIcon />
-            </a>
-            <a
-              href={s.instagram_url}
-              target="_blank"
-              rel="noreferrer noopener"
-              aria-label="Instagram"
-              className="text-[var(--color-ink-soft)] transition-colors hover:text-[var(--color-accent)]"
-            >
-              <InstagramIcon />
-            </a>
-          </span>
+          {socials.length > 0 && (
+            <span className="mt-1 flex items-center gap-3">
+              {socials.map((link) => {
+                const Icon = link.network === "facebook" ? FacebookIcon : InstagramIcon;
+                return (
+                  <a
+                    key={link.network}
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    aria-label={link.label}
+                    className="text-[var(--color-ink-soft)] transition-colors hover:text-[var(--color-accent)]"
+                  >
+                    <Icon />
+                  </a>
+                );
+              })}
+            </span>
+          )}
         </div>
       </div>
 
       <div className="wrap flex flex-col gap-1 border-t border-[var(--color-line-strong)] py-5 text-xs text-[var(--color-ink-faint)] sm:flex-row sm:justify-between">
-        <span>
-          © {new Date().getFullYear()} {s.brand_name} — ข้อมูลทั้งหมดเป็นตัวอย่าง
+        <span className="flex flex-col gap-1">
+          <span>
+            © {new Date().getFullYear()} {s.brand_name}
+          </span>
+          <span>{s.demo_notice}</span>
         </span>
-        <Link href="/admin" className="hover:text-[var(--color-ink)]">
+        <Link href="/admin" prefetch={false} className="hover:text-[var(--color-ink)]">
           เข้าสู่ระบบหลังบ้าน
         </Link>
       </div>

@@ -1,4 +1,3 @@
-import { DemoBadge } from "@/components/site/demo-badge";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
 import { getSettings } from "@/lib/queries/settings";
@@ -12,7 +11,6 @@ export default async function SiteLayout({
 
   return (
     <>
-      <DemoBadge notice={settings.demo_notice} />
       <SiteHeader
         brandShort={settings.brand_short}
         tagline={settings.brand_tagline}

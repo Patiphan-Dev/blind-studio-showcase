@@ -59,7 +59,7 @@ export function BlindGraphic({
     <svg
       viewBox="0 0 800 600"
       role="img"
-      aria-label="ภาพประกอบสินค้า (ตัวอย่าง)"
+      aria-label="ภาพประกอบม่านและมู่ลี่"
       className={cn("h-full w-full", className)}
     >
       <defs>

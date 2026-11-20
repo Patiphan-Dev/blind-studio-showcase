@@ -1,6 +1,8 @@
 import { ArrowRightIcon } from "@/components/icons";
 import { BlindGraphic } from "@/components/site/blind-graphic";
+import { MediaFrame } from "@/components/site/media-frame";
 import { ButtonLink } from "@/components/ui/button";
+import { MEDIA_IDS, staticMedia } from "@/lib/media";
 
 interface HomeHeroProps {
   title: string;
@@ -27,11 +29,14 @@ export function HomeHero({ title, subtitle }: HomeHeroProps) {
           </ButtonLink>
         </div>
       </div>
-      <div className="relative aspect-4/3 border border-[var(--color-ink)] md:aspect-auto">
-        <BlindGraphic seed="home-hero" categorySlug="zebra-blind" />
-        <span className="absolute bottom-3 left-3 bg-[var(--color-ink)] px-2 py-1 text-[11px] text-[var(--color-paper)]">
-          ภาพประกอบ • ตัวอย่าง
-        </span>
+      <div className="relative aspect-4/3 overflow-hidden border border-[var(--color-ink)] md:aspect-auto">
+        <MediaFrame
+          src={staticMedia(MEDIA_IDS.hero)}
+          alt="ห้องนั่งเล่นติดม่านม้วนซีบร้าโทนสีอบอุ่น"
+          sizes="(min-width: 768px) 45vw, 100vw"
+          priority
+          fallback={<BlindGraphic seed="home-hero" categorySlug="zebra-blind" />}
+        />
       </div>
     </section>
   );

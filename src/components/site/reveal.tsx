@@ -34,8 +34,9 @@ export function Reveal({
     const node = ref.current;
     if (!node || shown) return;
     if (typeof IntersectionObserver === "undefined") {
-      setShown(true);
-      return;
+      // Old browsers: reveal on the next frame (setState from a callback, not the effect body).
+      const frame = requestAnimationFrame(() => setShown(true));
+      return () => cancelAnimationFrame(frame);
     }
     const observer = new IntersectionObserver(
       (entries) => {

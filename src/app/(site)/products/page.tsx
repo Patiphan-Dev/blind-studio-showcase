@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "สินค้า",
-  description: "ม่านม้วน มู่ลี่ไม้ มู่ลี่อลูมิเนียม ม่านปรับแสง และมุ้งม้วนกันแมลง (ตัวอย่าง)",
+  description: "ม่านม้วน ม่านซีบร้า มู่ลี่ไม้ มู่ลี่อลูมิเนียม และมุ้งม้วนกันแมลง สั่งผลิตตามขนาด พร้อมราคาเริ่มต้นต่อตารางหลา",
 };
 
 export default async function ProductsPage({
@@ -35,7 +35,7 @@ export default async function ProductsPage({
         <p className="mt-3 max-w-2xl text-[var(--color-ink-soft)]">
           {activeCategory
             ? activeCategory.description
-            : "เลือกดูตามหมวดหมู่ ทุกรายการเป็นสินค้าตัวอย่างสำหรับสาธิตหน้าเว็บ"}
+            : "เลือกดูตามหมวดหมู่ ทุกรุ่นสั่งผลิตตามขนาดหน้าต่างจริง ราคาที่แสดงเป็นราคาเริ่มต้นต่อตารางหลา ราคาสุดท้ายยืนยันหลังวัดหน้างาน"}
         </p>
       </header>
 

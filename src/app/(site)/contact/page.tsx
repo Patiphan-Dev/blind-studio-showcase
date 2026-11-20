@@ -10,6 +10,7 @@ import {
 } from "@/components/icons";
 import { ContactForm } from "@/components/site/contact-form";
 import { getSettings } from "@/lib/queries/settings";
+import { getSocialLinks, phoneHref } from "@/lib/social";
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
 
 export default async function ContactPage() {
   const s = await getSettings();
+  const socials = getSocialLinks(s);
   const mapSrc = `https://www.google.com/maps?q=${encodeURIComponent(
     s.map_query || "Bangkok",
   )}&output=embed`;
@@ -30,7 +32,7 @@ export default async function ContactPage() {
     Icon: ComponentType<SVGProps<SVGSVGElement>>;
   };
   const rows: Row[] = [
-    { label: "โทรศัพท์", value: s.phone, href: `tel:${s.phone.replace(/[^0-9+]/g, "")}`, Icon: PhoneIcon },
+    { label: "โทรศัพท์", value: s.phone, href: phoneHref(s.phone), Icon: PhoneIcon },
     { label: "อีเมล", value: s.email, href: `mailto:${s.email}`, Icon: MailIcon },
     { label: "LINE", value: s.line_id, Icon: ChatIcon },
     { label: "ที่อยู่", value: s.address, Icon: MapPinIcon },
@@ -44,7 +46,7 @@ export default async function ContactPage() {
         <p className="eyebrow mb-2">ติดต่อเรา</p>
         <h1 className="text-3xl md:text-4xl">สอบถาม / นัดวัดพื้นที่</h1>
         <p className="mt-3 max-w-2xl text-[var(--color-ink-soft)]">
-          กรอกแบบฟอร์มหรือติดต่อตามช่องทางด้านล่าง — ข้อมูลติดต่อทั้งหมดเป็นตัวอย่างสำหรับสาธิต
+          ส่งขนาดหน้าต่างคร่าวๆ (กว้าง × สูง) และห้องที่จะติดตั้งมาได้เลย ทีมงานตอบกลับภายในวันทำการ พร้อมนัดวัดหน้างานฟรีในกรุงเทพฯ และปริมณฑล
         </p>
       </header>
 
@@ -67,27 +69,24 @@ export default async function ContactPage() {
               </dd>
             </div>
           ))}
-          <div className="grid grid-cols-[7rem_1fr] gap-3 py-3.5">
-            <dt className="eyebrow pt-0.5">โซเชียล</dt>
-            <dd className="flex gap-4 text-sm">
-              <a
-                href={s.facebook_url}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="link-underline"
-              >
-                Facebook
-              </a>
-              <a
-                href={s.instagram_url}
-                target="_blank"
-                rel="noreferrer noopener"
-                className="link-underline"
-              >
-                Instagram
-              </a>
-            </dd>
-          </div>
+          {socials.length > 0 && (
+            <div className="grid grid-cols-[7rem_1fr] gap-3 py-3.5">
+              <dt className="eyebrow pt-0.5">โซเชียล</dt>
+              <dd className="flex gap-4 text-sm">
+                {socials.map((link) => (
+                  <a
+                    key={link.network}
+                    href={link.href}
+                    target="_blank"
+                    rel="noreferrer noopener"
+                    className="link-underline"
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </dd>
+            </div>
+          )}
         </dl>
 
         <div>
@@ -97,7 +96,7 @@ export default async function ContactPage() {
 
       <div className="mt-12 aspect-16/9 border border-[var(--color-ink)]">
         <iframe
-          title="แผนที่ (ตัวอย่าง)"
+          title="แผนที่โชว์รูม"
           src={mapSrc}
           loading="lazy"
           referrerPolicy="no-referrer-when-downgrade"

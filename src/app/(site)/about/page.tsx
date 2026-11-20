@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 
 import { CheckIcon } from "@/components/icons";
 import { BlindGraphic } from "@/components/site/blind-graphic";
+import { MediaFrame } from "@/components/site/media-frame";
 import { Reveal } from "@/components/site/reveal";
 import { ButtonLink } from "@/components/ui/button";
+import { MEDIA_IDS, staticMedia } from "@/lib/media";
 import { getSettings } from "@/lib/queries/settings";
 
 export const dynamic = "force-dynamic";
@@ -50,8 +52,13 @@ export default async function AboutPage() {
             </div>
           </dl>
         </div>
-        <div className="aspect-4/3 border border-[var(--color-ink)] lg:aspect-auto">
-          <BlindGraphic seed="about" categorySlug="wood-blind" />
+        <div className="relative aspect-4/3 overflow-hidden border border-[var(--color-ink)] lg:aspect-auto">
+          <MediaFrame
+            src={staticMedia(MEDIA_IDS.about)}
+            alt="โชว์รูมม่านสตูดิโอ ผนังโชว์ผ้าม่านม้วนและมู่ลี่ไม้"
+            sizes="(min-width: 1024px) 40vw, 100vw"
+            fallback={<BlindGraphic seed="about" categorySlug="wood-blind" />}
+          />
         </div>
       </div>
 
