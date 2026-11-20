@@ -1,1 +1,16 @@
-{}
+{
+  "about-showroom": "/media/about-showroom.webp",
+  "cat-aluminium-blind": "/media/cat-aluminium-blind.webp",
+  "cat-dimout-blind": "/media/cat-dimout-blind.webp",
+  "cat-roller-blind": "/media/cat-roller-blind.webp",
+  "cat-roller-screen": "/media/cat-roller-screen.webp",
+  "cat-wood-blind": "/media/cat-wood-blind.webp",
+  "cat-zebra-blind": "/media/cat-zebra-blind.webp",
+  "hero-home": "/media/hero-home.webp",
+  "project-cafe-chiangmai-frontshop": "/media/project-cafe-chiangmai-frontshop.webp",
+  "project-clinic-ari-treatment": "/media/project-clinic-ari-treatment.webp",
+  "project-condo-thonglor-livingroom": "/media/project-condo-thonglor-livingroom.webp",
+  "project-house-nonthaburi-bedroom": "/media/project-house-nonthaburi-bedroom.webp",
+  "project-office-rama9-workspace": "/media/project-office-rama9-workspace.webp",
+  "project-townhouse-bangna-livingroom": "/media/project-townhouse-bangna-livingroom.webp"
+}
