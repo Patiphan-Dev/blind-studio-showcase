@@ -43,3 +43,7 @@ next-env.d.ts
 # Next.js AI agent rules files (regenerated on build)
 CLAUDE.md
 AGENTS.md
+
+# cloudflare
+.open-next
+.wrangler
